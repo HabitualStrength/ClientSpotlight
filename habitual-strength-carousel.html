@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habitual Strength — Carousel Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --hs-navy: #1a1f5e;
+    --hs-navy-mid: #2a3080;
+    --hs-navy-light: #e8eaf6;
+    --hs-navy-pale: #f3f4fb;
+    --hs-border: #c8cae8;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f1f8;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: #111;
+  }
+
+  h1 {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--hs-navy);
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hs-navy-mid);
+    opacity: 0.6;
+    margin-bottom: 2rem;
+  }
+
+  .layout {
+    display: flex;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .left-panel {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel {
+    background: #fff;
+    border: 0.5px solid var(--hs-border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .panel-title {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--hs-navy-mid);
+    opacity: 0.6;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field-group { display: flex; flex-direction: column; gap: 3px; }
+  .field-group.full { grid-column: span 2; }
+
+  label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 2px;
+  }
+
+  input, textarea, select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 0.5px solid #ccc;
+    background: #fafafa;
+    color: #111;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  input:focus, textarea:focus { border-color: var(--hs-navy); }
+  textarea { resize: vertical; min-height: 70px; }
+
+  .section-divider {
+    grid-column: span 2;
+    border: none;
+    border-top: 0.5px solid var(--hs-border);
+    margin: 4px 0;
+  }
+
+  .photo-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .photo-slot-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 6px;
+  }
+
+  .photo-drop {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    border: 1px dashed var(--hs-border);
+    background: var(--hs-navy-pale);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .photo-drop:hover { border-color: var(--hs-navy); }
+
+  .photo-drop input[type=file] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo-drop img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 7px;
+  }
+
+  .photo-drop-label {
+    font-size: 10px;
+    color: var(--hs-navy-mid);
+    opacity: 0.6;
+    text-align: center;
+    line-height: 1.4;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .photo-drop i {
+    font-size: 22px;
+    color: var(--hs-navy-mid);
+    opacity: 0.4;
+    margin-bottom: 5px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .photo-clear {
+    display: none;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--hs-navy-mid);
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.6;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    text-align: center;
+  }
+
+  .photo-clear:hover { opacity: 1; }
+
+  /* RIGHT PANEL */
+  .right-panel {
+    flex: 1;
+    min-width: 300px;
+    max-width: 520px;
+  }
+
+  .cr-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .cr-nav-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 0.5px solid #ccc;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s;
+  }
+
+  .cr-nav-btn:hover { background: var(--hs-navy-pale); }
+  .cr-nav-btn:disabled { opacity: 0.3; cursor: default; background: #fff; }
+
+  .cr-dots { display: flex; gap: 6px; align-items: center; }
+  .cr-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hs-border);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cr-dot.active { background: var(--hs-navy); transform: scale(1.3); }
+
+  .cr-slide-label {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .cr-viewport {
+    background: #e4e6f0;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* SLIDE */
+  .slide {
+    width: 380px;
+    height: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(26,31,94,0.12);
+    flex-shrink: 0;
+  }
+
+  .slide-inner { width: 100%; height: 100%; display: flex; flex-direction: column; }
+
+  .s-header {
+    background: var(--hs-navy);
+    padding: 12px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .s-eyebrow { display: flex; align-items: center; gap: 6px; }
+  .s-eyebrow-line { width: 14px; height: 1px; background: #6b74b8; }
+  .s-eyebrow-text { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a93cc; }
+  .s-counter { font-size: 9px; color: #6b74b8; letter-spacing: 0.04em; }
+
+  .s-footer {
+    background: var(--hs-navy-pale);
+    border-top: 0.5px solid var(--hs-border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .s-footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; color: var(--hs-navy); }
+  .s-footer-handle { font-size: 10px; color: var(--hs-navy-mid); opacity: 0.6; }
+
+  .s-body { flex: 1; padding: 18px; display: flex; flex-direction: column; justify-content: center; background: #fff; overflow: hidden; }
+  .s-body.navy { background: var(--hs-navy); }
+  .s-body.pale { background: var(--hs-navy-pale); }
+  .s-body.photo-overlay { background: #0a0e3a; position: relative; padding: 0; }
+
+  .s-overlay-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
+  .s-overlay-content { position: relative; z-index: 1; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+
+  .s-split { flex: 1; display: flex; overflow: hidden; }
+  .s-split-photo { width: 48%; position: relative; background: var(--hs-navy-light); flex-shrink: 0; }
+  .s-split-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .s-split-photo-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .s-split-photo-placeholder i { font-size: 24px; color: var(--hs-navy-mid); opacity: 0.3; }
+  .s-split-photo-placeholder span { font-size: 9px; color: var(--hs-navy-mid); opacity: 0.4; text-align: center; }
+  .s-split-text { flex: 1; padding: 14px 13px; display: flex; flex-direction: column; justify-content: center; background: #fff; }
+  .s-split-text.navy { background: var(--hs-navy); }
+
+  .s-label { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hs-navy-mid); opacity: 0.55; margin-bottom: 7px; font-weight: 500; }
+  .s-label.light { color: #8a93cc; opacity: 0.9; }
+  .s-text { font-size: 12.5px; color: #222; line-height: 1.65; }
+  .s-text.light { color: #c8cae8; }
+
+  .s-hook-stat { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; color: #fff; line-height: 1; }
+  .s-hook-stat-label { font-size: 10px; color: #8a93cc; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .s-hook-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: #fff; line-height: 1.1; margin-bottom: 6px; }
+  .s-hook-teaser { font-size: 11.5px; color: #c8cae8; line-height: 1.5; }
+
+  .s-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hs-border); border: 0.5px solid var(--hs-border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+  .s-stat { background: var(--hs-navy-pale); padding: 10px 8px; text-align: center; }
+  .s-stat-v { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--hs-navy); line-height: 1; margin-bottom: 3px; }
+  .s-stat-l { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hs-navy-mid); opacity: 0.65; }
+
+  .s-quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 52px; color: rgba(255,255,255,0.12); line-height: 0.6; font-weight: 600; }
+  .s-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: #fff; line-height: 1.6; margin-top: 6px; }
+
+  .s-prog-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--hs-navy-light); border-radius: 100px; padding: 4px 11px 4px 7px; margin-bottom: 11px; }
+  .s-prog-text { font-size: 10px; color: var(--hs-navy); font-weight: 500; }
+
+  .s-cta-line { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: #fff; line-height: 1.2; margin-bottom: 10px; }
+  .s-cta-sub { font-size: 11px; color: #8a93cc; line-height: 1.5; margin-bottom: 16px; }
+  .s-cta-pill { display: inline-block; background: #fff; color: var(--hs-navy); font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: 100px; }
+
+  .swipe-hint { display: flex; align-items: center; gap: 5px; margin-top: 14px; }
+  .swipe-hint span { font-size: 9px; color: #6b74b8; letter-spacing: 0.1em; }
+
+  .img-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; opacity: 0.5; margin-bottom: 12px; }
+  .img-placeholder i { font-size: 28px; color: #8a93cc; }
+  .img-placeholder span { font-size: 10px; color: #8a93cc; text-align: center; }
+
+  .hint {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    margin-top: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .left-panel, .subtitle, h1, .hint, .cr-nav { display: none; }
+    .layout { display: block; }
+    .cr-viewport { background: white; padding: 0; }
+    .slide { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Habitual Strength</h1>
+<p class="subtitle">Instagram Carousel Template — 7 Slides</p>
+
+<div class="layout">
+
+  <div class="left-panel">
+    <div class="panel">
+      <div class="panel-title">Carousel content</div>
+      <div class="field-grid">
+        <div class="field-group"><label>Client name</label><input id="f-name" value="Sarah Mitchell" oninput="render()"></div>
+        <div class="field-group"><label>Hook stat value</label><input id="f-stat-val" value="−14kg" oninput="render()"></div>
+        <div class="field-group"><label>Hook stat label</label><input id="f-stat-label" value="in 16 weeks" oninput="render()"></div>
+        <div class="field-group"><label>Your handle</label><input id="f-handle" value="@habitualstrength" oninput="render()"></div>
+        <div class="field-group full"><label>Teaser line (slide 1)</label><input id="f-teaser" value="Here's how she completely transformed her relationship with fitness." oninput="render()"></div>
+
+        <hr class="section-divider">
+
+        <div class="field-group full"><label>The challenge — their story (slides 2 &amp; 3)</label><textarea id="f-challenge" oninput="render()">Sarah came to me after years of stop-start fitness attempts, struggling with consistency and confidence after having her daughter. She'd tried everything but nothing had ever stuck.</textarea></div>
+
+        <hr class="section-divider">
+
+        <div class="field-group"><label>Programme length</label><input id="f-prog" value="16-week programme" oninput="render()"></div>
+        <div class="field-group"><label>Training frequency</label><input id="f-freq" value="3 sessions / week" oninput="render()"></div>
+        <div class="field-group full"><label>How it worked (slide 4)</label><textarea id="f-process" oninput="render()">We built from the ground up — focusing on movement quality, sustainable habits, and building real confidence before worrying about anything else.</textarea></div>
+
+        <hr class="section-divider">
+
+        <div class="field-group"><label>Stat 1 value</label><input id="s1v" value="−14kg" oninput="render()"></div>
+        <div class="field-group"><label>Stat 1 label</label><input id="s1l" value="Lost" oninput="render()"></div>
+        <div class="field-group"><label>Stat 2 value</label><input id="s2v" value="16 wks" oninput="render()"></div>
+        <div class="field-group"><label>Stat 2 label</label><input id="s2l" value="Programme" oninput="render()"></div>
+        <div class="field-group"><label>Stat 3 value</label><input id="s3v" value="3×/wk" oninput="render()"></div>
+        <div class="field-group"><label>Stat 3 label</label><input id="s3l" value="Training" oninput="render()"></div>
+
+        <hr class="section-divider">
+
+        <div class="field-group full"><label>Client quote (slide 6)</label><textarea id="f-quote" oninput="render()">"I never thought I'd feel confident in a gym. Now I look forward to every session — it's become part of who I am."</textarea></div>
+        <div class="field-group full"><label>CTA line (slide 7)</label><input id="f-cta" value="Could this be your story?" oninput="render()"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Photos — slide 1 (overlay) · slide 3 (before) · slide 6 (after)</div>
+      <div class="photo-slots">
+        <div>
+          <div class="photo-slot-label">Slide 1 · Hook</div>
+          <div class="photo-drop" id="drop-1">
+            <input type="file" accept="image/*" onchange="loadPhoto(event,'img-1','drop-1','clear-1','img1')">
+            <img id="img-1" style="display:none">
+            <i class="ti ti-photo"></i>
+            <span class="photo-drop-label">Click to upload</span>
+          </div>
+          <button class="photo-clear" id="clear-1" onclick="clearPhoto('img-1','clear-1','img1')">Remove</button>
+        </div>
+        <div>
+          <div class="photo-slot-label">Slide 3 · Before</div>
+          <div class="photo-drop" id="drop-2">
+            <input type="file" accept="image/*" onchange="loadPhoto(event,'img-2','drop-2','clear-2','img2')">
+            <img id="img-2" style="display:none">
+            <i class="ti ti-photo"></i>
+            <span class="photo-drop-label">Click to upload</span>
+          </div>
+          <button class="photo-clear" id="clear-2" onclick="clearPhoto('img-2','clear-2','img2')">Remove</button>
+        </div>
+        <div>
+          <div class="photo-slot-label">Slide 6 · After</div>
+          <div class="photo-drop" id="drop-3">
+            <input type="file" accept="image/*" onchange="loadPhoto(event,'img-3','drop-3','clear-3','img3')">
+            <img id="img-3" style="display:none">
+            <i class="ti ti-photo"></i>
+            <span class="photo-drop-label">Click to upload</span>
+          </div>
+          <button class="photo-clear" id="clear-3" onclick="clearPhoto('img-3','clear-3','img3')">Remove</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="cr-nav">
+      <button class="cr-nav-btn" id="btn-prev" onclick="goTo(current-1)" disabled>&#8592; Prev</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div class="cr-dots" id="dots"></div>
+      </div>
+      <button class="cr-nav-btn" id="btn-next" onclick="goTo(current+1)">Next &#8594;</button>
+    </div>
+    <p class="cr-slide-label" id="slide-label" style="text-align:center;margin-bottom:10px;">Slide 1 of 7 — Hook</p>
+
+    <div class="cr-viewport">
+      <div class="slide" id="slide-display"></div>
+    </div>
+    <p class="hint">Fill in the fields, upload photos, then screenshot each slide · Use browser arrows to step through</p>
+  </div>
+
+</div>
+
+<script>
+  let current = 0;
+  const slideNames = ['Hook (overlay)', 'The challenge', 'Before (split)', 'The process', 'The results', 'Quote (split)', 'Call to action'];
+  const photos = { img1: null, img2: null, img3: null };
+
+  function val(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+
+  function loadPhoto(e, imgId, dropId, clearId, key) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      photos[key] = ev.target.result;
+      const img = document.getElementById(imgId);
+      img.src = ev.target.result;
+      img.style.display = 'block';
+      const drop = document.getElementById(dropId);
+      drop.querySelector('i').style.display = 'none';
+      drop.querySelector('.photo-drop-label').style.display = 'none';
+      document.getElementById(clearId).style.display = 'block';
+      render();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearPhoto(imgId, clearId, key) {
+    photos[key] = null;
+    const img = document.getElementById(imgId);
+    img.src = ''; img.style.display = 'none';
+    const drop = img.closest('.photo-drop');
+    drop.querySelector('i').style.display = '';
+    drop.querySelector('.photo-drop-label').style.display = '';
+    document.getElementById(clearId).style.display = 'none';
+    render();
+  }
+
+  function footer(i) {
+    return `<div class="s-footer"><div><div class="s-footer-brand">Habitual Strength</div><div class="s-footer-handle">${val('f-handle')}</div></div><span class="s-counter">${i+1} / 7</span></div>`;
+  }
+
+  function header(label) {
+    return `<div class="s-header"><div class="s-eyebrow"><div class="s-eyebrow-line"></div><span class="s-eyebrow-text">${label}</span></div></div>`;
+  }
+
+  function buildSlide(i) {
+    const name = val('f-name');
+    const fname = name.split(' ')[0];
+
+    if (i === 0) {
+      const hasPhoto = !!photos.img1;
+      return `<div class="slide-inner">
+        ${header('Client spotlight')}
+        <div class="s-body photo-overlay" style="${hasPhoto ? '' : 'background:var(--hs-navy);'}">
+          ${hasPhoto ? `<img class="s-overlay-img" src="${photos.img1}">` : ''}
+          <div class="s-overlay-content" style="${hasPhoto ? '' : 'padding:18px;justify-content:center;'}">
+            ${!hasPhoto ? `<div class="img-placeholder"><i class="ti ti-photo"></i><span>Upload a hook photo</span></div>` : ''}
+            <div class="s-hook-stat">${val('f-stat-val')}</div>
+            <div class="s-hook-stat-label">${val('f-stat-label')}</div>
+            <div class="s-hook-name">${name}</div>
+            <div class="s-hook-teaser">${val('f-teaser')}</div>
+            <div class="swipe-hint"><span>SWIPE</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b74b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          </div>
+        </div>
+        ${footer(i)}
+      </div>`;
+    }
+
+    if (i === 1) return `<div class="slide-inner">
+      ${header('The challenge')}
+      <div class="s-body">
+        <div class="s-label">Before Habitual Strength</div>
+        <p class="s-text">${val('f-challenge')}</p>
+      </div>
+      ${footer(i)}
+    </div>`;
+
+    if (i === 2) {
+      const hasPhoto = !!photos.img2;
+      const shortText = val('f-challenge');
+      const trimmed = shortText.length > 130 ? shortText.substring(0, 130) + '…' : shortText;
+      return `<div class="slide-inner">
+        ${header('Before')}
+        <div class="s-split">
+          <div class="s-split-photo">
+            ${hasPhoto ? `<img src="${photos.img2}">` : `<div class="s-split-photo-placeholder"><i class="ti ti-photo"></i><span>Before photo</span></div>`}
+          </div>
+          <div class="s-split-text">
+            <div class="s-label">Their starting point</div>
+            <p class="s-text" style="font-size:11px;">${trimmed}</p>
+          </div>
+        </div>
+        ${footer(i)}
+      </div>`;
+    }
+
+    if (i === 3) return `<div class="slide-inner">
+      ${header('The process')}
+      <div class="s-body">
+        <div class="s-prog-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a1f5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span class="s-prog-text">${val('f-prog')} · ${val('f-freq')}</span>
+        </div>
+        <div class="s-label">What we focused on</div>
+        <p class="s-text">${val('f-process')}</p>
+      </div>
+      ${footer(i)}
+    </div>`;
+
+    if (i === 4) return `<div class="slide-inner">
+      ${header('The results')}
+      <div class="s-body">
+        <div class="s-label" style="margin-bottom:10px;">By the numbers</div>
+        <div class="s-stat-row">
+          <div class="s-stat"><div class="s-stat-v">${val('s1v')}</div><div class="s-stat-l">${val('s1l')}</div></div>
+          <div class="s-stat"><div class="s-stat-v">${val('s2v')}</div><div class="s-stat-l">${val('s2l')}</div></div>
+          <div class="s-stat"><div class="s-stat-v">${val('s3v')}</div><div class="s-stat-l">${val('s3l')}</div></div>
+        </div>
+        <div class="s-label">The real win</div>
+        <p class="s-text" style="font-size:12px;">Beyond the numbers, ${fname} rebuilt her confidence and made fitness a permanent part of her life — not just a phase.</p>
+      </div>
+      ${footer(i)}
+    </div>`;
+
+    if (i === 5) {
+      const hasPhoto = !!photos.img3;
+      return `<div class="slide-inner">
+        ${header('In their words')}
+        <div class="s-split">
+          <div class="s-split-photo">
+            ${hasPhoto ? `<img src="${photos.img3}">` : `<div class="s-split-photo-placeholder"><i class="ti ti-photo"></i><span>After photo</span></div>`}
+          </div>
+          <div class="s-split-text navy">
+            <div class="s-quote-mark">"</div>
+            <p class="s-quote">${val('f-quote')}</p>
+            <div style="margin-top:10px;font-size:10px;color:#6b74b8;">— ${name}</div>
+          </div>
+        </div>
+        ${footer(i)}
+      </div>`;
+    }
+
+    if (i === 6) return `<div class="slide-inner">
+      ${header('Your turn')}
+      <div class="s-body navy">
+        <div class="s-cta-line">${val('f-cta')}</div>
+        <div class="s-cta-sub">DM me or tap the link in bio to find out how we can work together.</div>
+        <div class="s-cta-pill">${val('f-handle')}</div>
+      </div>
+      ${footer(i)}
+    </div>`;
+  }
+
+  function buildDots() {
+    document.getElementById('dots').innerHTML = Array.from({length: 7}, (_, i) =>
+      `<div class="cr-dot${i === current ? ' active' : ''}" onclick="goTo(${i})"></div>`
+    ).join('');
+  }
+
+  function goTo(i) {
+    if (i < 0 || i > 6) return;
+    current = i;
+    render();
+  }
+
+  function render() {
+    document.getElementById('slide-display').innerHTML = buildSlide(current);
+    document.getElementById('slide-label').textContent = `Slide ${current + 1} of 7 — ${slideNames[current]}`;
+    document.getElementById('btn-prev').disabled = current === 0;
+    document.getElementById('btn-next').disabled = current === 6;
+    buildDots();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  render();
+</script>
+</body>
+</html>

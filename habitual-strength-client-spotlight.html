@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habitual Strength — Client Spotlight Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --hs-navy: #1a1f5e;
+    --hs-navy-mid: #2a3080;
+    --hs-navy-light: #e8eaf6;
+    --hs-navy-pale: #f3f4fb;
+    --hs-border: #c8cae8;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f1f8;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: #111;
+  }
+
+  h1 {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--hs-navy);
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hs-navy-mid);
+    opacity: 0.6;
+    margin-bottom: 2rem;
+  }
+
+  .layout {
+    display: flex;
+    gap: 2rem;
+    max-width: 1040px;
+    margin: 0 auto;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  /* CONTROLS */
+  .controls-panel {
+    flex: 1;
+    min-width: 280px;
+    background: #fff;
+    border: 0.5px solid var(--hs-border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .panel-title {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--hs-navy-mid);
+    opacity: 0.6;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field-group { display: flex; flex-direction: column; }
+  .field-group.full { grid-column: span 2; }
+
+  label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 4px;
+  }
+
+  input, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 0.5px solid #ccc;
+    background: #fafafa;
+    color: #111;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input:focus, textarea:focus { border-color: var(--hs-navy); }
+  textarea { resize: vertical; min-height: 62px; }
+
+  .section-divider {
+    grid-column: span 2;
+    border: none;
+    border-top: 0.5px solid var(--hs-border);
+    margin: 4px 0;
+  }
+
+  /* CARD */
+  .card-panel {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+  }
+
+  .hs-wrap {
+    background: #fff;
+    border: 0.5px solid var(--hs-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(26,31,94,0.08);
+  }
+
+  .hs-header {
+    background: var(--hs-navy);
+    padding: 28px 28px 22px;
+  }
+
+  .hs-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hs-eyebrow-line { width: 24px; height: 1px; background: #6b74b8; }
+
+  .hs-eyebrow-text {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8a93cc;
+    font-weight: 400;
+  }
+
+  .hs-client-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .hs-client-tag {
+    font-size: 12px;
+    color: #8a93cc;
+    font-weight: 300;
+  }
+
+  .hs-body { padding: 22px 28px; }
+
+  .hs-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--hs-border);
+    border: 0.5px solid var(--hs-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .hs-stat {
+    background: var(--hs-navy-pale);
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .hs-stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--hs-navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .hs-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hs-navy-mid);
+    opacity: 0.7;
+  }
+
+  .hs-quote-block {
+    border-left: 2px solid var(--hs-navy);
+    padding: 4px 0 4px 16px;
+    margin-bottom: 20px;
+  }
+
+  .hs-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--hs-navy);
+    line-height: 1.6;
+  }
+
+  .hs-section { margin-bottom: 18px; }
+
+  .hs-section-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--hs-navy-mid);
+    opacity: 0.65;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .hs-section-text {
+    font-size: 13px;
+    color: #222;
+    line-height: 1.7;
+  }
+
+  .hs-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .hs-pill {
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 100px;
+    border: 0.5px solid var(--hs-navy);
+    color: var(--hs-navy);
+    font-weight: 400;
+  }
+
+  .hs-footer {
+    border-top: 0.5px solid var(--hs-border);
+    background: var(--hs-navy-pale);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hs-footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--hs-navy);
+  }
+
+  .hs-footer-handle {
+    font-size: 11px;
+    color: var(--hs-navy-mid);
+    opacity: 0.6;
+  }
+
+  /* PRINT / SCREENSHOT HINT */
+  .hint {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    margin-top: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .controls-panel, .subtitle, h1, .hint { display: none; }
+    .layout { display: block; }
+    .hs-wrap { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Habitual Strength</h1>
+<p class="subtitle">Client Spotlight Template</p>
+
+<div class="layout">
+
+  <div class="controls-panel">
+    <div class="panel-title">Edit content</div>
+    <div class="field-grid">
+
+      <div class="field-group"><label>Client name</label><input id="f-name" value="Sarah Mitchell" oninput="render()"></div>
+      <div class="field-group"><label>Location / age</label><input id="f-tag" value="London, UK · 34" oninput="render()"></div>
+
+      <hr class="section-divider">
+
+      <div class="field-group"><label>Stat 1 value</label><input id="s1v" value="−14kg" oninput="render()"></div>
+      <div class="field-group"><label>Stat 1 label</label><input id="s1l" value="Weight lost" oninput="render()"></div>
+      <div class="field-group"><label>Stat 2 value</label><input id="s2v" value="16 wks" oninput="render()"></div>
+      <div class="field-group"><label>Stat 2 label</label><input id="s2l" value="Programme" oninput="render()"></div>
+      <div class="field-group"><label>Stat 3 value</label><input id="s3v" value="3×/wk" oninput="render()"></div>
+      <div class="field-group"><label>Stat 3 label</label><input id="s3l" value="Training" oninput="render()"></div>
+
+      <hr class="section-divider">
+
+      <div class="field-group full"><label>Client quote</label><textarea id="f-quote" oninput="render()">"I never thought I'd feel confident in a gym. Now I look forward to every session."</textarea></div>
+      <div class="field-group full"><label>The challenge</label><textarea id="f-challenge" oninput="render()">Sarah came to me after years of stop-start fitness attempts, struggling with consistency and confidence after having her daughter.</textarea></div>
+      <div class="field-group full"><label>The result</label><textarea id="f-result" oninput="render()">In 16 weeks she dropped 14kg, built real strength, and completely changed her relationship with exercise.</textarea></div>
+
+      <hr class="section-divider">
+
+      <div class="field-group"><label>Goal tags (comma-sep)</label><input id="f-tags" value="Fat loss, Strength, Confidence" oninput="render()"></div>
+      <div class="field-group"><label>Your handle</label><input id="f-handle" value="@habitualstrength" oninput="render()"></div>
+
+    </div>
+  </div>
+
+  <div class="card-panel">
+    <div class="hs-wrap" id="card">
+      <div class="hs-header">
+        <div class="hs-eyebrow">
+          <div class="hs-eyebrow-line"></div>
+          <span class="hs-eyebrow-text">Client spotlight</span>
+        </div>
+        <div class="hs-client-name" id="d-name">Sarah Mitchell</div>
+        <div class="hs-client-tag" id="d-tag">London, UK · 34</div>
+      </div>
+
+      <div class="hs-body">
+        <div class="hs-stat-row">
+          <div class="hs-stat"><div class="hs-stat-val" id="d-s1v">−14kg</div><div class="hs-stat-label" id="d-s1l">Weight lost</div></div>
+          <div class="hs-stat"><div class="hs-stat-val" id="d-s2v">16 wks</div><div class="hs-stat-label" id="d-s2l">Programme</div></div>
+          <div class="hs-stat"><div class="hs-stat-val" id="d-s3v">3×/wk</div><div class="hs-stat-label" id="d-s3l">Training</div></div>
+        </div>
+
+        <div class="hs-quote-block">
+          <p class="hs-quote-text" id="d-quote">"I never thought I'd feel confident in a gym. Now I look forward to every session."</p>
+        </div>
+
+        <div class="hs-section">
+          <div class="hs-section-label">The challenge</div>
+          <p class="hs-section-text" id="d-challenge">Sarah came to me after years of stop-start fitness attempts, struggling with consistency and confidence after having her daughter.</p>
+        </div>
+
+        <div class="hs-section">
+          <div class="hs-section-label">The result</div>
+          <p class="hs-section-text" id="d-result">In 16 weeks she dropped 14kg, built real strength, and completely changed her relationship with exercise.</p>
+        </div>
+
+        <div class="hs-pills" id="d-tags">
+          <span class="hs-pill">Fat loss</span>
+          <span class="hs-pill">Strength</span>
+          <span class="hs-pill">Confidence</span>
+        </div>
+      </div>
+
+      <div class="hs-footer">
+        <div>
+          <div class="hs-footer-brand">Habitual Strength</div>
+          <div class="hs-footer-handle" id="d-handle">@habitualstrength</div>
+        </div>
+        <svg width="36" height="24" viewBox="0 0 120 50" fill="none" aria-hidden="true">
+          <rect x="0" y="21" width="120" height="8" rx="4" fill="#1a1f5e" opacity="0.2"/>
+          <rect x="0" y="17" width="20" height="16" rx="4" fill="#1a1f5e"/>
+          <rect x="100" y="17" width="20" height="16" rx="4" fill="#1a1f5e"/>
+        </svg>
+      </div>
+    </div>
+    <p class="hint">Fill in the fields, then screenshot the card for Instagram · Cmd/Ctrl+P to print</p>
+  </div>
+
+</div>
+
+<script>
+function render() {
+  document.getElementById('d-name').textContent = document.getElementById('f-name').value;
+  document.getElementById('d-tag').textContent = document.getElementById('f-tag').value;
+  document.getElementById('d-s1v').textContent = document.getElementById('s1v').value;
+  document.getElementById('d-s1l').textContent = document.getElementById('s1l').value;
+  document.getElementById('d-s2v').textContent = document.getElementById('s2v').value;
+  document.getElementById('d-s2l').textContent = document.getElementById('s2l').value;
+  document.getElementById('d-s3v').textContent = document.getElementById('s3v').value;
+  document.getElementById('d-s3l').textContent = document.getElementById('s3l').value;
+  document.getElementById('d-quote').textContent = document.getElementById('f-quote').value;
+  document.getElementById('d-challenge').textContent = document.getElementById('f-challenge').value;
+  document.getElementById('d-result').textContent = document.getElementById('f-result').value;
+  document.getElementById('d-handle').textContent = document.getElementById('f-handle').value;
+
+  const tags = document.getElementById('f-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+  document.getElementById('d-tags').innerHTML = tags.map(t => `<span class="hs-pill">${t}</span>`).join('');
+}
+</script>
+</body>
+</html>
